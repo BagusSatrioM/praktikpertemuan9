@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Event {
+  id          Int      @id @default(autoincrement())
+  name        String
+  categoryId  String   @map("category_id")
+  location    String
+  dataEvent   DateTime @map("date_event")
+  description String   @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("events")
+}
+
+model Category {
+  id         Int      @id @default(autoincrement())
+  name       String
+  created_at DateTime @default(now()) @map("created_at")
+
+  @@map("categories")
+}
+
+model Speaker {
+  id         Int      @id @default(autoincrement())
+  name       String
+  role       String
+  image      String
+  created_at DateTime @default(now()) @map("created_at")
+
+  @@map("speakers")
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  email    String @unique(map: "User_email_key")
+  password String
+  name     String
+
+  @@map("user")
+}
